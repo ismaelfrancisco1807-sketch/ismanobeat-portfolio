@@ -1,4 +1,3 @@
-
 /* =========================================
    ISMANOBEAT — DARK TRAP + EDITORIAL
    ========================================= */
@@ -36,7 +35,7 @@ body {
 }
 
 body.has-player {
-  padding-bottom: 110px;
+  padding-bottom: 150px;
 }
 
 img {
@@ -94,9 +93,7 @@ h3 {
   color: var(--gray);
 }
 
-/* =========================================
-   CABEÇALHO
-   ========================================= */
+/* CABEÇALHO */
 
 .site-header {
   position: fixed;
@@ -151,11 +148,10 @@ h3 {
   color: var(--red-hot);
 }
 
-/* =========================================
-   BOTÕES
-   ========================================= */
+/* BOTÕES */
 
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -169,7 +165,24 @@ h3 {
   cursor: pointer;
   color: var(--white);
   background: transparent;
+  overflow: hidden;
   transition: .3s ease;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.16), transparent);
+  transform: skewX(-20deg);
+  transition: left .6s ease;
+}
+
+.btn:hover::after {
+  left: 150%;
 }
 
 .btn-red {
@@ -181,6 +194,7 @@ h3 {
   background: var(--red-hot);
   border-color: var(--red-hot);
   transform: translateY(-3px);
+  box-shadow: 0 0 25px rgba(193, 43, 50, .3);
 }
 
 .btn-line:hover {
@@ -188,9 +202,7 @@ h3 {
   transform: translateY(-3px);
 }
 
-/* =========================================
-   INÍCIO — HERO
-   ========================================= */
+/* INÍCIO */
 
 .hero {
   position: relative;
@@ -217,6 +229,7 @@ h3 {
   font-weight: 700;
   white-space: nowrap;
   z-index: -1;
+  animation: textFloat 12s ease-in-out infinite alternate;
 }
 
 .hero > *:not(.disc) {
@@ -248,7 +261,7 @@ h3 {
   animation: rise 1s .3s both;
 }
 
-/* Disco decorativo */
+/* DISCO DECORATIVO */
 
 .disc {
   position: absolute;
@@ -261,15 +274,30 @@ h3 {
   background:
     radial-gradient(circle, #8c1c20 0 9%, #080808 9.5% 12%, transparent 12.5%),
     repeating-radial-gradient(circle, #080808 0 5px, #251012 6px 8px);
-  box-shadow:
-    0 0 0 1px #351114,
-    0 0 100px rgba(140,28,32,.22);
+  box-shadow: 0 0 0 1px #351114, 0 0 100px rgba(140,28,32,.22);
   mask-image: linear-gradient(100deg, transparent 3%, black 65%);
   z-index: -1;
+  animation: spin 35s linear infinite;
+  translate: var(--disc-x, 0px) var(--disc-y, 0px);
+  transition: translate .25s ease-out;
 }
 
 body.is-playing .disc {
-  animation: spin 7s linear infinite;
+  animation-duration: 7s;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  top: 20%;
+  left: 15%;
+  border-radius: 50%;
+  background: rgba(140, 28, 32, .12);
+  filter: blur(100px);
+  pointer-events: none;
+  animation: redGlow 6s ease-in-out infinite alternate;
 }
 
 @keyframes spin {
@@ -287,9 +315,23 @@ body.is-playing .disc {
   }
 }
 
-/* =========================================
-   SEÇÕES
-   ========================================= */
+@keyframes redGlow {
+  from {
+    opacity: .35;
+    transform: scale(.85);
+  }
+  to {
+    opacity: .9;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes textFloat {
+  from { transform: translateX(0); }
+  to { transform: translateX(35px); }
+}
+
+/* SEÇÕES */
 
 .section {
   position: relative;
@@ -310,7 +352,7 @@ body.is-playing .disc {
 .reveal {
   opacity: 0;
   transform: translateY(30px);
-  transition: opacity .8s ease, transform .8s ease;
+  transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1);
 }
 
 .reveal.in {
@@ -318,9 +360,7 @@ body.is-playing .disc {
   transform: none;
 }
 
-/* =========================================
-   SOBRE O PRODUTOR
-   ========================================= */
+/* SOBRE */
 
 .about {
   display: grid;
@@ -374,9 +414,7 @@ body.is-playing .disc {
   font-size: clamp(1.1rem, 2vw, 1.35rem);
 }
 
-/* =========================================
-   PORTFÓLIO DE BEATS
-   ========================================= */
+/* PORTFÓLIO DE BEATS */
 
 .tracks {
   list-style: none;
@@ -415,8 +453,7 @@ body.is-playing .disc {
 }
 
 .cover {
-  background:
-    linear-gradient(135deg, var(--red), #090909);
+  background: linear-gradient(135deg, var(--red), #090909);
   background-size: cover;
   background-position: center;
   aspect-ratio: 1;
@@ -426,11 +463,12 @@ body.is-playing .disc {
 .track .cover {
   width: 84px;
   box-shadow: 0 8px 24px rgba(0,0,0,.3);
-  transition: transform .3s;
+  transition: transform .4s ease, box-shadow .4s ease;
 }
 
 .track:hover .cover {
-  transform: scale(1.04);
+  transform: scale(1.07) rotate(-2deg);
+  box-shadow: 0 10px 30px rgba(140, 28, 32, .2);
 }
 
 .track-title {
@@ -492,9 +530,7 @@ body.is-playing .disc {
   min-height: 42px;
 }
 
-/* =========================================
-   SERVIÇOS
-   ========================================= */
+/* SERVIÇOS */
 
 .services {
   list-style: none;
@@ -509,7 +545,7 @@ body.is-playing .disc {
   align-items: center;
   padding: 32px 12px;
   border-top: 1px solid var(--line);
-  transition: padding .3s, background .3s;
+  transition: padding .35s ease, background .35s ease, border-color .35s ease;
 }
 
 .services li:hover {
@@ -531,9 +567,7 @@ body.is-playing .disc {
   font-size: .95rem;
 }
 
-/* =========================================
-   CONTATO
-   ========================================= */
+/* CONTATO */
 
 .contact {
   display: grid;
@@ -612,9 +646,7 @@ form .btn {
   justify-self: start;
 }
 
-/* =========================================
-   RODAPÉ
-   ========================================= */
+/* RODAPÉ */
 
 .site-footer {
   padding: 35px var(--pad);
@@ -624,9 +656,7 @@ form .btn {
   letter-spacing: .04em;
 }
 
-/* =========================================
-   PLAYER FIXO
-   ========================================= */
+/* PLAYER FIXO */
 
 .player {
   position: fixed;
@@ -634,10 +664,10 @@ form .btn {
   z-index: 30;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.4fr);
-  gap: 24px;
+  gap: 12px 24px;
   align-items: center;
   padding: 14px var(--pad);
-  background: rgba(9, 8, 8, .96);
+  background: rgba(9, 8, 8, .97);
   backdrop-filter: blur(18px);
   border-top: 1px solid var(--red);
   box-shadow: 0 -12px 40px rgba(0,0,0,.35);
@@ -693,7 +723,24 @@ form .btn {
   background: var(--red);
 }
 
+.player-visualizer {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 54px;
+  overflow: hidden;
+  border-top: 1px solid rgba(140, 28, 32, .2);
+  border-bottom: 1px solid rgba(140, 28, 32, .2);
+  background: linear-gradient(90deg, rgba(140,28,32,.04), rgba(140,28,32,.12), rgba(140,28,32,.04));
+}
+
+#audio-visualizer {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .player-seek {
+  grid-column: 1 / -1;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -711,9 +758,7 @@ form .btn {
   cursor: pointer;
 }
 
-/* =========================================
-   TABLETS
-   ========================================= */
+/* TABLETS */
 
 @media (max-width: 900px) {
   .track {
@@ -740,19 +785,13 @@ form .btn {
     grid-template-columns: minmax(0, 1fr) auto;
     row-gap: 10px;
   }
-
-  .player-seek {
-    grid-column: 1 / -1;
-  }
 }
 
-/* =========================================
-   CELULARES
-   ========================================= */
+/* CELULARES */
 
 @media (max-width: 600px) {
   body.has-player {
-    padding-bottom: 145px;
+    padding-bottom: 175px;
   }
 
   .site-header {
@@ -859,8 +898,8 @@ form .btn {
 
   .player {
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 10px;
-    padding: 12px 16px;
+    gap: 9px 10px;
+    padding: 10px 16px;
   }
 
   .player-info .cover {
@@ -881,9 +920,8 @@ form .btn {
     height: 42px;
   }
 
-  .player-seek {
-    grid-column: 1 / -1;
-    gap: 8px;
+  .player-visualizer {
+    height: 42px;
   }
 
   .player-text strong {
@@ -895,15 +933,17 @@ form .btn {
     font-size: .7rem;
   }
 
+  .player-seek {
+    gap: 8px;
+  }
+
   .site-footer {
     padding-top: 25px;
     padding-bottom: 25px;
   }
 }
 
-/* =========================================
-   ACESSIBILIDADE
-   ========================================= */
+/* ACESSIBILIDADE */
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -920,147 +960,6 @@ form .btn {
 
   html {
     scroll-behavior: auto;
-  }
-}
-
-/* =========================================
-   ANIMAÇÕES EXTRAS — ISMANOBEAT
-   ========================================= */
-
-/* Disco girando continuamente */
-.disc {
-  animation: spin 35s linear infinite;
-  translate: var(--disc-x, 0px) var(--disc-y, 0px);
-  transition: translate .25s ease-out;
-}
-
-/* Disco acelera quando a música toca */
-body.is-playing .disc {
-  animation-duration: 7s;
-}
-
-/* Brilho vermelho pulsando no fundo */
-.hero::before {
-  content: "";
-  position: absolute;
-  width: 420px;
-  height: 420px;
-  top: 20%;
-  left: 15%;
-  border-radius: 50%;
-  background: rgba(140, 28, 32, .12);
-  filter: blur(100px);
-  pointer-events: none;
-  animation: redGlow 6s ease-in-out infinite alternate;
-}
-
-@keyframes redGlow {
-  from {
-    opacity: .35;
-    transform: scale(.85);
-  }
-  to {
-    opacity: .9;
-    transform: scale(1.2);
-  }
-}
-
-/* Texto decorativo com movimento */
-.hero::after {
-  animation: textFloat 12s ease-in-out infinite alternate;
-}
-
-@keyframes textFloat {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(35px);
-  }
-}
-
-/* Botões com efeito de brilho */
-.btn {
-  position: relative;
-  overflow: hidden;
-  transition:
-    transform .3s ease,
-    background .3s ease,
-    box-shadow .3s ease;
-}
-
-.btn::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -120%;
-  width: 70%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255,255,255,.16),
-    transparent
-  );
-  transform: skewX(-20deg);
-  transition: left .6s ease;
-}
-
-.btn:hover::after {
-  left: 150%;
-}
-
-.btn-red:hover {
-  box-shadow: 0 0 25px rgba(193, 43, 50, .3);
-}
-
-/* Capas com movimento suave */
-.track .cover {
-  transition: transform .4s ease, box-shadow .4s ease;
-}
-
-.track:hover .cover {
-  transform: scale(1.07) rotate(-2deg);
-  box-shadow: 0 10px 30px rgba(140, 28, 32, .2);
-}
-
-/* Movimento dos serviços */
-.services li {
-  transition:
-    padding .35s ease,
-    background .35s ease,
-    border-color .35s ease;
-}
-
-/* Entrada mais suave das seções */
-.reveal {
-  transition:
-    opacity .9s ease,
-    transform .9s cubic-bezier(.2,.7,.2,1);
-}
-
-/* Player com entrada suave */
-.player:not([hidden]) {
-  animation: playerEnter .45s ease both;
-}
-
-@keyframes playerEnter {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Respeita quem prefere menos movimento */
-@media (prefers-reduced-motion: reduce) {
-  .disc,
-  .hero::before,
-  .hero::after {
-    animation: none !important;
   }
 
   .disc {
