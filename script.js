@@ -107,7 +107,8 @@ const BEATS = [
    FUNÇÕES BÁSICAS
    ========================================= */
 
-const $ = (s, el = document) => el.querySelector(s);
+const $ = (selector, element = document) =>
+  element.querySelector(selector);
 
 const I = {
   play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
@@ -124,10 +125,12 @@ let cur = -1;
 const wa = (msg) =>
   `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
 
-const fmt = (s) =>
-  (isFinite(s)
-    ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`
-    : "0:00");
+const fmt = (seconds) =>
+  Number.isFinite(seconds)
+    ? `${Math.floor(seconds / 60)}:${String(
+        Math.floor(seconds % 60)
+      ).padStart(2, "0")}`
+    : "0:00";
 
 /* =========================================
    LISTA DE BEATS
@@ -135,45 +138,57 @@ const fmt = (s) =>
 
 const list = $("#tracks");
 
-list.innerHTML = BEATS.map((b, i) => `
-  <li class="track" data-i="${i}">
-    <button class="pbtn" type="button" aria-label="Tocar ${b.title}">
-      ${I.play}
-    </button>
+if (list) {
+  list.innerHTML = BEATS.map((beat, index) => `
+    <li class="track" data-i="${index}">
+      <button
+        class="pbtn"
+        type="button"
+        aria-label="Tocar ${beat.title}"
+      >
+        ${I.play}
+      </button>
 
-    <div class="cover" style="background-image:url('${b.cover}')"></div>
+      <div
+        class="cover"
+        style="background-image:url('${beat.cover}')"
+        role="img"
+        aria-label="Capa de ${beat.title}"
+      ></div>
 
-    <div>
-      <div class="track-title">${b.title}</div>
-      <div class="track-sub">${b.genre}</div>
-    </div>
+      <div class="track-description">
+        <div class="track-title">${beat.title}</div>
+        <div class="track-sub">${beat.genre}</div>
+      </div>
 
-    <div class="track-meta">
-      <span>${b.bpm ? `${b.bpm} BPM` : ""}</span>
-      <span>${b.key || ""}</span>
-    </div>
+      <div class="track-meta">
+        <span>${beat.bpm ? `${beat.bpm} BPM` : ""}</span>
+        <span>${beat.key || ""}</span>
+      </div>
 
-    <a
-      class="btn btn-line buy"
-      target="_blank"
-      rel="noopener"
-      href="${wa(`Olá! Quero licenciar o beat "${b.title}".`)}"
-    >
-      Licenciar
-    </a>
-  </li>
-`).join("");
+      <a
+        class="btn btn-line buy"
+        target="_blank"
+        rel="noopener"
+        href="${wa(`Olá! Quero licenciar o beat "${beat.title}".`)}"
+      >
+        Licenciar
+      </a>
+    </li>
+  `).join("");
 
-list.addEventListener("click", (e) => {
-  const btn = e.target.closest(".pbtn");
+  list.addEventListener("click", (event) => {
+    const button = event.target.closest(".pbtn");
 
-  if (btn) {
-    toggle(+btn.closest(".track").dataset.i);
-  }
-});
+    if (button) {
+      const row = button.closest(".track");
+      toggle(Number(row.dataset.i));
+    }
+  });
+}
 
 /* =========================================
-   PLAYER
+   ELEMENTOS DO PLAYER
    ========================================= */
 
 const el = {
@@ -189,28 +204,60 @@ const el = {
   dur: $("#p-duration")
 };
 
-el.prev.innerHTML = I.prev;
-el.next.innerHTML = I.next;
-el.toggle.innerHTML = I.play;
+if (
+  el.bar &&
+  el.title &&
+  el.sub &&
+  el.cover &&
+  el.toggle &&
+  el.prev &&
+  el.next &&
+  el.range &&
+  el.cur &&
+  el.dur
+) {
+  el.prev.innerHTML = I.prev;
+  el.next.innerHTML = I.next;
+  el.toggle.innerHTML = I.play;
+}
 
-function load(i) {
-  cur = i;
+/* =========================================
+   CARREGAR E REPRODUZIR
+   ========================================= */
 
-  const b = BEATS[i];
+function load(index) {
+  if (index < 0 || index >= BEATS.length) return;
 
-  audio.src = b.audio;
+  cur = index;
 
-  el.bar.hidden = false;
+  const beat = BEATS[index];
+
+  audio.pause();
+  audio.src = beat.audio;
+  audio.load();
+
+  if (el.bar) {
+    el.bar.hidden = false;
+  }
+
   document.body.classList.add("has-player");
 
-  el.title.textContent = b.title;
-  el.sub.textContent = `${b.genre}${b.bpm ? ` · ${b.bpm} BPM` : ""}`;
+  if (el.title) {
+    el.title.textContent = beat.title;
+  }
 
-  el.cover.style.backgroundImage = `url('${b.cover}')`;
+  if (el.sub) {
+    el.sub.textContent =
+      `${beat.genre}${beat.bpm ? ` · ${beat.bpm} BPM` : ""}`;
+  }
 
-  el.range.value = 0;
-  el.cur.textContent = "0:00";
-  el.dur.textContent = "0:00";
+  if (el.cover) {
+    el.cover.style.backgroundImage = `url('${beat.cover}')`;
+  }
+
+  if (el.range) el.range.value = 0;
+  if (el.cur) el.cur.textContent = "0:00";
+  if (el.dur) el.dur.textContent = "0:00";
 
   sync();
 }
@@ -224,14 +271,20 @@ async function play() {
     }
 
     await audio.play();
+
   } catch (error) {
-    el.sub.textContent = "Não foi possível reproduzir. Verifique o arquivo de áudio.";
+    console.error("Erro ao reproduzir o áudio:", error);
+
+    if (el.sub) {
+      el.sub.textContent =
+        "Não foi possível reproduzir. Verifique o arquivo de áudio.";
+    }
   }
 }
 
-function toggle(i) {
-  if (i !== cur) {
-    load(i);
+function toggle(index) {
+  if (index !== cur) {
+    load(index);
   }
 
   if (audio.paused) {
@@ -241,43 +294,51 @@ function toggle(i) {
   }
 }
 
-const step = (d) => {
-  if (BEATS.length) {
-    load((cur + d + BEATS.length) % BEATS.length);
-    play();
-  }
-};
+function step(direction) {
+  if (!BEATS.length) return;
+
+  const nextIndex =
+    cur < 0
+      ? 0
+      : (cur + direction + BEATS.length) % BEATS.length;
+
+  load(nextIndex);
+  play();
+}
 
 /* =========================================
    SINCRONIZAÇÃO DO PLAYER
    ========================================= */
 
 function sync() {
-  const on = !audio.paused;
+  const playing = !audio.paused;
 
-  document.body.classList.toggle("is-playing", on);
+  document.body.classList.toggle("is-playing", playing);
 
-  el.toggle.innerHTML = on ? I.pause : I.play;
+  if (el.toggle) {
+    el.toggle.innerHTML = playing ? I.pause : I.play;
+    el.toggle.setAttribute(
+      "aria-label",
+      playing ? "Pausar" : "Tocar"
+    );
+  }
 
-  el.toggle.setAttribute(
-    "aria-label",
-    on ? "Pausar" : "Tocar"
-  );
-
-  document.querySelectorAll(".track").forEach((row, i) => {
-    const active = i === cur;
-    const playing = active && on;
+  document.querySelectorAll(".track").forEach((row, index) => {
+    const active = index === cur;
+    const isPlaying = active && playing;
 
     row.classList.toggle("active", active);
 
-    const b = $(".pbtn", row);
+    const button = $(".pbtn", row);
 
-    b.innerHTML = playing ? I.pause : I.play;
+    if (button) {
+      button.innerHTML = isPlaying ? I.pause : I.play;
 
-    b.setAttribute(
-      "aria-label",
-      `${playing ? "Pausar" : "Tocar"} ${BEATS[i].title}`
-    );
+      button.setAttribute(
+        "aria-label",
+        `${isPlaying ? "Pausar" : "Tocar"} ${BEATS[index].title}`
+      );
+    }
 
     if (!active) {
       row.style.removeProperty("--p");
@@ -285,60 +346,83 @@ function sync() {
   });
 }
 
-["play", "pause", "ended"].forEach((ev) => {
-  audio.addEventListener(ev, sync);
+["play", "pause", "ended"].forEach((eventName) => {
+  audio.addEventListener(eventName, sync);
 });
 
-audio.addEventListener("ended", () => step(1));
+audio.addEventListener("ended", () => {
+  step(1);
+});
 
 audio.addEventListener("loadedmetadata", () => {
-  el.dur.textContent = fmt(audio.duration);
+  if (el.dur) {
+    el.dur.textContent = fmt(audio.duration);
+  }
 });
 
 audio.addEventListener("error", () => {
-  if (cur >= 0) {
-    el.sub.textContent = "Prévia indisponível. Verifique o arquivo de áudio.";
+  if (cur >= 0 && el.sub) {
+    el.sub.textContent =
+      "Prévia indisponível. Verifique o arquivo de áudio.";
   }
 });
 
 audio.addEventListener("timeupdate", () => {
-  const p = audio.duration
+  const progress = audio.duration
     ? audio.currentTime / audio.duration
     : 0;
 
-  el.range.value = p * 1000;
-  el.cur.textContent = fmt(audio.currentTime);
+  if (el.range) {
+    el.range.value = progress * 1000;
+  }
+
+  if (el.cur) {
+    el.cur.textContent = fmt(audio.currentTime);
+  }
 
   const row = $(`.track[data-i="${cur}"]`);
 
   if (row) {
-    row.style.setProperty("--p", p);
+    row.style.setProperty("--p", progress);
   }
 });
 
-/* CONTROLES */
+/* =========================================
+   CONTROLES DO PLAYER
+   ========================================= */
 
-el.range.addEventListener("input", () => {
-  if (audio.duration) {
-    audio.currentTime =
-      (el.range.value / 1000) * audio.duration;
-  }
-});
+if (el.range) {
+  el.range.addEventListener("input", () => {
+    if (audio.duration) {
+      audio.currentTime =
+        (Number(el.range.value) / 1000) * audio.duration;
+    }
+  });
+}
 
-el.toggle.addEventListener("click", () => {
-  cur < 0 ? toggle(0) : toggle(cur);
-});
+if (el.toggle) {
+  el.toggle.addEventListener("click", () => {
+    toggle(cur < 0 ? 0 : cur);
+  });
+}
 
-el.prev.addEventListener("click", () => step(-1));
-el.next.addEventListener("click", () => step(1));
+if (el.prev) {
+  el.prev.addEventListener("click", () => step(-1));
+}
 
-document.addEventListener("keydown", (e) => {
+if (el.next) {
+  el.next.addEventListener("click", () => step(1));
+}
+
+document.addEventListener("keydown", (event) => {
+  const target = event.target;
+
   if (
-    e.code === "Space" &&
-    !e.target.closest("input,textarea,select,button,a") &&
+    event.code === "Space" &&
+    !target.closest("input, textarea, select, button, a") &&
     BEATS.length
   ) {
-    e.preventDefault();
+    event.preventDefault();
     toggle(cur < 0 ? 0 : cur);
   }
 });
@@ -348,7 +432,7 @@ document.addEventListener("keydown", (e) => {
    ========================================= */
 
 const canvas = $("#audio-visualizer");
-const ctx = canvas.getContext("2d");
+const ctx = canvas ? canvas.getContext("2d") : null;
 
 let audioContext = null;
 let analyser = null;
@@ -357,7 +441,7 @@ let frequencyData = null;
 let animationFrame = null;
 
 function setupVisualizer() {
-  if (audioContext || !canvas) return;
+  if (audioContext || !canvas || !ctx) return;
 
   const AudioContextClass =
     window.AudioContext || window.webkitAudioContext;
@@ -371,7 +455,9 @@ function setupVisualizer() {
     analyser.fftSize = 256;
     analyser.smoothingTimeConstant = 0.82;
 
-    frequencyData = new Uint8Array(analyser.frequencyBinCount);
+    frequencyData = new Uint8Array(
+      analyser.frequencyBinCount
+    );
 
     source = audioContext.createMediaElementSource(audio);
 
@@ -379,7 +465,10 @@ function setupVisualizer() {
     analyser.connect(audioContext.destination);
 
   } catch (error) {
-    console.warn("Não foi possível iniciar o equalizador:", error);
+    console.warn(
+      "Não foi possível iniciar o equalizador:",
+      error
+    );
   }
 }
 
@@ -405,31 +494,30 @@ function drawVisualizer() {
 
   ctx.clearRect(0, 0, width, height);
 
-  if (analyser && !audio.paused) {
+  if (analyser && !audio.paused && frequencyData) {
     analyser.getByteFrequencyData(frequencyData);
   }
 
   const barCount = Math.max(24, Math.floor(width / 7));
   const gap = 3;
-  const barWidth = Math.max(1, (width - gap * (barCount - 1)) / barCount);
+  const barWidth = Math.max(
+    1,
+    (width - gap * (barCount - 1)) / barCount
+  );
 
-  for (let i = 0; i < barCount; i++) {
+  for (let index = 0; index < barCount; index++) {
     let value = 0;
 
-    if (analyser && !audio.paused) {
-      const index = Math.floor(
-        (i / barCount) * frequencyData.length
+    if (analyser && !audio.paused && frequencyData) {
+      const dataIndex = Math.floor(
+        (index / barCount) * frequencyData.length
       );
 
-      value = frequencyData[index] / 255;
+      value = frequencyData[dataIndex] / 255;
     }
 
-    const barHeight = Math.max(
-      3,
-      value * height * 0.92
-    );
-
-    const x = i * (barWidth + gap);
+    const barHeight = Math.max(3, value * height * 0.92);
+    const x = index * (barWidth + gap);
     const y = (height - barHeight) / 2;
 
     const gradient = ctx.createLinearGradient(
@@ -444,13 +532,7 @@ function drawVisualizer() {
     gradient.addColorStop(1, "#651216");
 
     ctx.fillStyle = gradient;
-
-    ctx.fillRect(
-      x,
-      y,
-      barWidth,
-      barHeight
-    );
+    ctx.fillRect(x, y, barWidth, barHeight);
   }
 
   if (!audio.paused) {
@@ -488,73 +570,110 @@ window.addEventListener("resize", () => {
 });
 
 /* =========================================
-   CONTATO
+   CONTATO E WHATSAPP
    ========================================= */
 
-document.querySelectorAll("[data-contact]").forEach((a) => {
-  const k = a.dataset.contact;
+document.querySelectorAll("[data-contact]").forEach((link) => {
+  const type = link.dataset.contact;
 
-  a.href =
-    k === "whatsapp"
-      ? wa("Olá! Vim pelo site do ismanobeat.")
-      : k === "email"
+  link.href =
+    type === "whatsapp"
+      ? wa("Olá! Vim pelo site do ISMANOBEAT.")
+      : type === "email"
         ? `mailto:${CONFIG.email}`
-        : CONFIG[k];
+        : CONFIG[type] || "#";
 });
 
-$("#form").addEventListener("submit", (e) => {
-  e.preventDefault();
+const form = $("#form");
 
-  const f = e.target;
-  const msg = $("#form-msg");
+if (form) {
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
 
-  if (!f.nome.value.trim() || !f.msg.value.trim()) {
-    msg.textContent = "Preencha seu nome e a mensagem.";
-    return;
-  }
+    const name = form.elements.namedItem("nome");
+    const service = form.elements.namedItem("servico");
+    const message = form.elements.namedItem("msg");
+    const feedback = $("#form-msg");
 
-  msg.textContent = "";
+    const nome = name.value.trim();
+    const mensagem = message.value.trim();
 
-  window.open(
-    wa(
-      `Olá! Sou ${f.nome.value.trim()}. Serviço: ${f.servico.value}.\n${f.msg.value.trim()}`
-    ),
-    "_blank",
-    "noopener"
-  );
-});
+    if (!nome || !mensagem) {
+      if (feedback) {
+        feedback.textContent =
+          "Preencha seu nome e a mensagem.";
+      }
+      return;
+    }
+
+    if (feedback) {
+      feedback.textContent = "Abrindo o WhatsApp...";
+    }
+
+    const text =
+      `Olá! Sou ${nome}. Serviço: ${service.value}.\n${mensagem}`;
+
+    window.open(
+      wa(text),
+      "_blank",
+      "noopener,noreferrer"
+    );
+  });
+}
 
 /* =========================================
-   CABEÇALHO E ANIMAÇÕES DAS SEÇÕES
+   CABEÇALHO AO ROLAR A PÁGINA
    ========================================= */
 
 const header = $("#header");
 
-const onScroll = () => {
-  header.classList.toggle("solid", scrollY > 40);
-};
+function onScroll() {
+  if (header) {
+    header.classList.toggle("solid", window.scrollY > 40);
+  }
+}
 
 onScroll();
 
-addEventListener("scroll", onScroll, { passive: true });
-
-const io = new IntersectionObserver(
-  (es) => {
-    es.forEach((x) => {
-      if (x.isIntersecting) {
-        x.target.classList.add("in");
-        io.unobserve(x.target);
-      }
-    });
-  },
-  { threshold: 0.12 }
-);
-
-document.querySelectorAll(".reveal").forEach((n) => {
-  io.observe(n);
+window.addEventListener("scroll", onScroll, {
+  passive: true
 });
 
-$("#year").textContent = new Date().getFullYear();
+/* =========================================
+   ANIMAÇÕES DAS SEÇÕES
+   ========================================= */
+
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  document.querySelectorAll(".reveal").forEach((element) => {
+    observer.observe(element);
+  });
+} else {
+  document.querySelectorAll(".reveal").forEach((element) => {
+    element.classList.add("in");
+  });
+}
+
+/* =========================================
+   ANO AUTOMÁTICO NO RODAPÉ
+   ========================================= */
+
+const year = $("#year");
+
+if (year) {
+  year.textContent = new Date().getFullYear();
+}
 
 /* =========================================
    MOVIMENTO DO DISCO COM O MOUSE
@@ -569,11 +688,11 @@ if (
   window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
   !window.matchMedia("(prefers-reduced-motion: reduce)").matches
 ) {
-  hero.addEventListener("pointermove", (e) => {
+  hero.addEventListener("pointermove", (event) => {
     const rect = hero.getBoundingClientRect();
 
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
 
     disc.style.setProperty("--disc-x", `${x * -24}px`);
     disc.style.setProperty("--disc-y", `${y * -24}px`);
