@@ -6,9 +6,96 @@ const CONFIG = {
   email: "contato@ismanobeat.com"
 };
 const BEATS = [
-  { id: 1, title: "Beat 01", genre: "Trap",    bpm: 140, key: "Fá menor", cover: "assets/capa-beat-01.jpg", audio: "assets/audio/beat-01.mp3" },
-  { id: 2, title: "Beat 02", genre: "Boom bap", bpm: 90,  key: "Lá menor", cover: "assets/capa-beat-02.jpg", audio: "assets/audio/beat-02.mp3" }
-  // Para adicionar: copie uma linha, mude o id, título, arquivos e salve o MP3 em assets/audio/
+  {
+    id: 1,
+    title: "ARRUME-SE",
+    genre: "Trap",
+    bpm: 156,
+    key: "Dó menor",
+    cover: "assets/capa-beat-01.jpg",
+    audio: "assets/audio/arrumese.mp3"
+  },
+  {
+    id: 2,
+    title: "CAUÃ",
+    genre: "Trap",
+    bpm: 138,
+    key: "Sol menor",
+    cover: "assets/capa-beat-02.jpg",
+    audio: "assets/audio/beat-caua-e-gu-138-bpm-g-minor.mp3"
+  },
+  {
+    id: 3,
+    title: "BOAVENTURA",
+    genre: "Trap",
+    bpm: 123,
+    key: "Ré menor",
+    cover: "assets/capa-beat-03.jpg",
+    audio: "assets/audio/boaventura-beat-complto-2.mp3"
+  },
+  {
+    id: 4,
+    title: "CREED",
+    genre: "Trap",
+    bpm: 99,
+    key: "Sol maior",
+    cover: "assets/capa-beat-04.jpg",
+    audio: "assets/audio/creed.mp3"
+  },
+  {
+    id: 5,
+    title: "EGO",
+    genre: "Trap",
+    bpm: 152,
+    key: "Fá menor",
+    cover: "assets/capa-beat-05.jpg",
+    audio: "assets/audio/ego-2.mp3"
+  },
+  {
+    id: 6,
+    title: "SOZINHO",
+    genre: "Trap",
+    bpm: 131,
+    key: "Dó sustenido menor",
+    cover: "assets/capa-beat-06.jpg",
+    audio: "assets/audio/funk-131-deixando-sozinho.mp3"
+  },
+  {
+    id: 7,
+    title: "FUNK",
+    genre: "Trap",
+    bpm: "",
+    key: "",
+    cover: "assets/capa-beat-07.jpg",
+    audio: "assets/audio/g-a-funk.mp3"
+  },
+  {
+    id: 8,
+    title: "G.A",
+    genre: "Trap",
+    bpm: "",
+    key: "",
+    cover: "assets/capa-beat-08.jpg",
+    audio: "assets/audio/funkk-we.mp3"
+  },
+  {
+    id: 9,
+    title: "NEMZZZ",
+    genre: "Trap",
+    bpm: 144,
+    key: "Dó sustenido maior",
+    cover: "assets/capa-beat-09.jpg",
+    audio: "assets/audio/nemzzz.mp3"
+  },
+  {
+    id: 10,
+    title: "OKLEY",
+    genre: "Trap",
+    bpm: "",
+    key: "",
+    cover: "assets/capa-beat-10.jpg",
+    audio: "assets/audio/okley-2.mp3"
+  }
 ];
 /* ================================================== */
 
