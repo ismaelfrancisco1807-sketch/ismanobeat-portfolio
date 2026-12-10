@@ -13,7 +13,7 @@ const BEATS = [
     bpm: 156,
     key: "Dó menor",
     cover: "assets/capa-beat-01.jpg",
-    audio: "assets/audio/arrumese.mp3"
+    audio: "assets/audio/ismanobeat-assets/audio/arrumese.mp3"
   },
   {
     id: 2,
@@ -22,7 +22,7 @@ const BEATS = [
     bpm: 138,
     key: "Sol menor",
     cover: "assets/capa-beat-02.jpg",
-    audio: "assets/audio/beat-caua-e-gu-138-bpm-g-minor.mp3"
+    audio: "assets/audio/ismanobeat-assets/audio/beat-caua-e-gu-138-bpm-g-minor.mp3"
   },
   {
     id: 3,
@@ -31,7 +31,7 @@ const BEATS = [
     bpm: 123,
     key: "Ré menor",
     cover: "assets/capa-beat-03.jpg",
-    audio: "assets/audio/boaventura-beat-complto-2.mp3"
+    audio: "assets/audio/ismanobeat-assets/audio/boaventura-beat-complto-2.mp3"
   },
   {
     id: 4,
@@ -40,7 +40,7 @@ const BEATS = [
     bpm: 99,
     key: "Sol maior",
     cover: "assets/capa-beat-04.jpg",
-    audio: "assets/audio/creed.mp3"
+    audio: "assets/audio/ismanobeat-assets/audio/creed.mp3"
   },
   {
     id: 5,
@@ -49,7 +49,7 @@ const BEATS = [
     bpm: 152,
     key: "Fá menor",
     cover: "assets/capa-beat-05.jpg",
-    audio: "assets/audio/ego-2.mp3"
+    audio: "assets/audio/ismanobeat-assets/audio/ego-2.mp3"
   },
   {
     id: 6,
@@ -58,7 +58,7 @@ const BEATS = [
     bpm: 131,
     key: "Dó sustenido menor",
     cover: "assets/capa-beat-06.jpg",
-    audio: "assets/audio/funk-131-deixando-sozinho.mp3"
+    audio: "assets/audio/ismanobeat-assets/audio/funk-131-deixando-sozinho.mp3"
   },
   {
     id: 7,
@@ -67,7 +67,7 @@ const BEATS = [
     bpm: "",
     key: "",
     cover: "assets/capa-beat-07.jpg",
-    audio: "assets/audio/g-a-funk.mp3"
+    audio: "assets/audio/ismanobeat-assets/audio/g-a-funk.mp3"
   },
   {
     id: 8,
@@ -76,7 +76,7 @@ const BEATS = [
     bpm: "",
     key: "",
     cover: "assets/capa-beat-08.jpg",
-    audio: "assets/audio/funkk-we.mp3"
+    audio: "assets/audio/ismanobeat-assets/audio/funkk-we.mp3"
   },
   {
     id: 9,
@@ -85,7 +85,7 @@ const BEATS = [
     bpm: 144,
     key: "Dó sustenido maior",
     cover: "assets/capa-beat-09.jpg",
-    audio: "assets/audio/nemzzz.mp3"
+    audio: "assets/audio/ismanobeat-assets/audio/nemzzz.mp3"
   },
   {
     id: 10,
@@ -94,7 +94,7 @@ const BEATS = [
     bpm: "",
     key: "",
     cover: "assets/capa-beat-10.jpg",
-    audio: "assets/audio/okley-2.mp3"
+    audio: "assets/audio/ismanobeat-assets/audio/okley-2.mp3"
   }
 ];
 /* ================================================== */
