@@ -8,9 +8,10 @@
   <title>ismanobeat | Produção musical e beats</title>
   <meta name="description" content="Produtor musical e beatmaker. Ouça os beats, conheça os serviços de produção e fale comigo.">
   <meta name="theme-color" content="#070707">
+
   <meta property="og:title" content="ismanobeat | Produção musical e beats">
   <meta property="og:description" content="Ouça os beats, conheça os serviços de produção e fale comigo.">
-  <meta property="og:image" content="assets/capa-beat-01.jpg">
+  <meta property="og:image" content="assets/capas/capa-arrume-se.jpg">
 
   <link rel="icon" href="assets/logo.png">
 
@@ -40,28 +41,40 @@
   </header>
 
   <main>
-    <section class="hero" id="inicio">
+
+    <!-- PRIMEIRA SEÇÃO / HERO -->
+    <section class="hero hero-editorial" id="inicio">
+
       <div class="hero-image" aria-hidden="true"></div>
-      <div class="disc" aria-hidden="true"></div>
 
-      <div class="hero-content">
-        <span class="eyebrow">PRODUÇÃO MUSICAL • BEATMAKING</span>
-        <h1>ismanobeat</h1>
-
-        <p class="lead">
-          Produção musical e beats com identidade. Do primeiro loop ao arquivo final, feito para soar profissional.
-        </p>
-
-        <div class="actions">
-          <a class="btn btn-red" href="#beats">Ouvir os beats</a>
-          <a class="btn btn-line" href="#contato">Pedir um orçamento</a>
-        </div>
+      <div class="hero-meta">
+        <span>PRODUÇÃO MUSICAL</span>
+        <span>INDEPENDENT MUSIC PRODUCTION</span>
+        <span>BRASIL / WORLDWIDE</span>
       </div>
 
-      <span class="hero-index">INDEPENDENT MUSIC PRODUCTION — 2026</span>
+      <div class="hero-content">
+        <h1>ismanobeat</h1>
+      </div>
+
+      <div class="hero-bottom">
+        <p class="lead">
+          Produção musical e beats com identidade.
+          Do primeiro loop ao arquivo final,
+          feito para soar profissional.
+        </p>
+
+        <a class="hero-cta" href="#beats">
+          <span>OUVIR BEATS</span>
+          <span class="hero-cta-icon">↗</span>
+        </a>
+      </div>
+
     </section>
 
+    <!-- SOBRE -->
     <section class="section about reveal" id="sobre" aria-labelledby="sobre-t">
+
       <div class="photo" id="photo">
         <img
           src="assets/fotos/produtor.jpg"
@@ -96,7 +109,9 @@
       </div>
     </section>
 
+    <!-- BEATS -->
     <section class="section beats-section reveal" id="beats" aria-labelledby="beats-t">
+
       <div class="section-heading">
         <div>
           <span class="eyebrow">SELEÇÃO MUSICAL</span>
@@ -106,9 +121,12 @@
       </div>
 
       <ol class="tracks" id="tracks"></ol>
+
     </section>
 
+    <!-- SERVIÇOS -->
     <section class="section services-section reveal" id="servicos" aria-labelledby="serv-t">
+
       <div class="section-heading">
         <div>
           <span class="eyebrow">DO CONCEITO À FINALIZAÇÃO</span>
@@ -118,6 +136,7 @@
       </div>
 
       <ul class="services">
+
         <li>
           <span class="service-number">01</span>
           <div>
@@ -153,10 +172,13 @@
           </div>
           <span class="service-arrow">↗</span>
         </li>
+
       </ul>
     </section>
 
+    <!-- STUDIO -->
     <section class="section studio-section reveal" id="studio">
+
       <div class="studio-photo">
         <img
           src="assets/fotos/studio-principal.jpg"
@@ -168,19 +190,25 @@
 
       <div class="studio-content">
         <span class="eyebrow">SEU PRÓXIMO PROJETO</span>
+
         <h2>Seu som merece um espaço para acontecer<span>.</span></h2>
+
         <p>
           Entre em contato para consultar possibilidades de gravação, produção musical e sessões em estúdio. Vamos conversar sobre seu projeto e encontrar a melhor forma de tirar sua ideia do papel.
         </p>
+
         <a class="btn btn-red" href="#" data-contact="whatsapp" target="_blank" rel="noopener">
           Consultar agendamento
         </a>
       </div>
     </section>
 
+    <!-- CONTATO -->
     <section class="section contact reveal" id="contato" aria-labelledby="ct-t">
+
       <div class="contact-copy">
         <span class="eyebrow">VAMOS CONSTRUIR ALGO</span>
+
         <h2 id="ct-t">Vamos fazer o seu som<span>?</span></h2>
 
         <p class="muted">
@@ -196,6 +224,7 @@
       </div>
 
       <form id="form" novalidate>
+
         <label>
           Seu nome
           <input name="nome" autocomplete="name" placeholder="Como podemos te chamar?" required>
@@ -222,19 +251,25 @@
         <button class="btn btn-red" type="submit">
           Enviar pelo WhatsApp ↗
         </button>
+
       </form>
     </section>
+
   </main>
 
+  <!-- RODAPÉ -->
   <footer class="site-footer">
     <a class="footer-brand" href="#inicio">ismanobeat.</a>
     <p>© <span id="year">2026</span> ismanobeat. Todos os direitos reservados.</p>
     <a href="#inicio">Voltar ao topo ↑</a>
   </footer>
 
+  <!-- PLAYER -->
   <div class="player" id="player" hidden>
+
     <div class="player-info">
       <div class="cover" id="p-cover"></div>
+
       <div class="player-text">
         <strong id="p-title">—</strong>
         <span id="p-sub" aria-live="polite"></span>
@@ -256,8 +291,10 @@
       <input type="range" id="p-range" min="0" max="1000" value="0" step="1" aria-label="Posição da música">
       <span id="p-duration">0:00</span>
     </div>
+
   </div>
 
   <script src="script.js"></script>
+
 </body>
 </html>
