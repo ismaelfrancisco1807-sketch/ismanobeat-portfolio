@@ -970,11 +970,28 @@ form .btn {
     display: none;
   }
 }
-/* FOTO — VAMOS FAZER O SEU SOM */
+/* CORREÇÃO DA SEÇÃO DE CONTATO */
+
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 60px;
+  width: 100%;
+}
+
+.contact > div {
+  min-width: 0;
+}
+
+.contact h2 {
+  max-width: 100%;
+  width: 100%;
+}
 
 .contact-photo {
   width: 100%;
-  max-width: 520px;
+  max-width: 100%;
   margin: 25px 0;
   overflow: hidden;
   border-radius: 8px;
@@ -986,5 +1003,23 @@ form .btn {
   aspect-ratio: 16 / 9;
   object-fit: cover;
   object-position: center;
-  filter: grayscale(15%);
+}
+
+.contact form {
+  width: 100%;
+  min-width: 0;
+}
+
+.contact input,
+.contact select,
+.contact textarea {
+  width: 100%;
+  max-width: 100%;
+}
+
+@media (max-width: 700px) {
+  .contact {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
 }
