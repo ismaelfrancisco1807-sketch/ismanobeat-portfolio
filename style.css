@@ -970,3 +970,21 @@ form .btn {
     display: none;
   }
 }
+/* FOTO — VAMOS FAZER O SEU SOM */
+
+.contact-photo {
+  width: 100%;
+  max-width: 520px;
+  margin: 25px 0;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.contact-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  filter: grayscale(15%);
+}
