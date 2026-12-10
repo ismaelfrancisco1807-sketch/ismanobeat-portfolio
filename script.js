@@ -210,3 +210,30 @@ onScroll(); addEventListener("scroll", onScroll, { passive: true });
 const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: 0.12 });
 document.querySelectorAll(".reveal").forEach((n) => io.observe(n));
 $("#year").textContent = new Date().getFullYear();
+
+/* MOVIMENTO DO DISCO COM O MOUSE */
+
+const hero = document.querySelector(".hero");
+const disc = document.querySelector(".disc");
+
+if (
+  hero &&
+  disc &&
+  window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+) {
+  hero.addEventListener("pointermove", (e) => {
+    const rect = hero.getBoundingClientRect();
+
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+    disc.style.setProperty("--disc-x", `${x * -24}px`);
+    disc.style.setProperty("--disc-y", `${y * -24}px`);
+  });
+
+  hero.addEventListener("pointerleave", () => {
+    disc.style.setProperty("--disc-x", "0px");
+    disc.style.setProperty("--disc-y", "0px");
+  });
+}
