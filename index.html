@@ -1,14 +1,17 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <title>ismanobeat | Produção musical e beats</title>
   <meta name="description" content="Produtor musical e beatmaker. Ouça os beats, conheça os serviços de produção e fale comigo.">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#070707">
   <meta property="og:title" content="ismanobeat | Produção musical e beats">
   <meta property="og:description" content="Ouça os beats, conheça os serviços de produção e fale comigo.">
   <meta property="og:image" content="assets/capa-beat-01.jpg">
+
   <link rel="icon" href="assets/logo.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -31,24 +34,31 @@
       <a href="#sobre">Sobre</a>
       <a href="#beats">Beats</a>
       <a href="#servicos">Serviços</a>
+      <a href="#studio">Studio</a>
       <a href="#contato">Contato</a>
     </nav>
   </header>
 
   <main>
     <section class="hero" id="inicio">
+      <div class="hero-image" aria-hidden="true"></div>
       <div class="disc" aria-hidden="true"></div>
 
-      <h1>ismanobeat</h1>
+      <div class="hero-content">
+        <span class="eyebrow">PRODUÇÃO MUSICAL • BEATMAKING</span>
+        <h1>ismanobeat</h1>
 
-      <p class="lead">
-        Produção musical e beats com identidade. Do primeiro loop ao arquivo final, feito para soar profissional.
-      </p>
+        <p class="lead">
+          Produção musical e beats com identidade. Do primeiro loop ao arquivo final, feito para soar profissional.
+        </p>
 
-      <div class="actions">
-        <a class="btn btn-red" href="#beats">Ouvir os beats</a>
-        <a class="btn btn-line" href="#contato">Pedir um orçamento</a>
+        <div class="actions">
+          <a class="btn btn-red" href="#beats">Ouvir os beats</a>
+          <a class="btn btn-line" href="#contato">Pedir um orçamento</a>
+        </div>
       </div>
+
+      <span class="hero-index">INDEPENDENT MUSIC PRODUCTION — 2026</span>
     </section>
 
     <section class="section about reveal" id="sobre" aria-labelledby="sobre-t">
@@ -59,9 +69,11 @@
           loading="lazy"
           onerror="this.parentElement.classList.add('no-photo');this.remove()"
         >
+        <span class="photo-caption">BEHIND THE SOUND</span>
       </div>
 
       <div class="about-text">
+        <span class="eyebrow">QUEM ESTÁ POR TRÁS</span>
         <h2 id="sobre-t">Sobre o produtor</h2>
 
         <p>
@@ -79,60 +91,114 @@
         <p>
           Sua atuação envolve desde a criação de instrumentais e desenvolvimento de ideias musicais até processos de gravação, edição, mixagem e masterização. Está sempre em busca de aprimoramento técnico e artístico, com o objetivo de desenvolver uma identidade sonora própria e transformar ideias em produções musicais com personalidade e qualidade profissional.
         </p>
+
+        <span class="about-signature">ismanobeat.</span>
       </div>
     </section>
 
-    <section class="section reveal" id="beats" aria-labelledby="beats-t">
-      <h2 id="beats-t">Portfólio de beats</h2>
+    <section class="section beats-section reveal" id="beats" aria-labelledby="beats-t">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">SELEÇÃO MUSICAL</span>
+          <h2 id="beats-t">Portfólio de beats<span>.</span></h2>
+        </div>
+        <p>Uma seleção de instrumentais e ideias sonoras.</p>
+      </div>
+
       <ol class="tracks" id="tracks"></ol>
     </section>
 
-    <section class="section reveal" id="servicos" aria-labelledby="serv-t">
-      <h2 id="serv-t">Serviços de produção</h2>
+    <section class="section services-section reveal" id="servicos" aria-labelledby="serv-t">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">DO CONCEITO À FINALIZAÇÃO</span>
+          <h2 id="serv-t">Serviços de produção<span>.</span></h2>
+        </div>
+        <p>Processos criativos e técnicos para dar forma à sua música.</p>
+      </div>
 
       <ul class="services">
         <li>
-          <h3>Beats exclusivos</h3>
-          <p>Instrumental feito do zero para a sua música, com direitos exclusivos.</p>
+          <span class="service-number">01</span>
+          <div>
+            <h3>Beats exclusivos</h3>
+            <p>Instrumental feito do zero para a sua música, com direitos exclusivos.</p>
+          </div>
+          <span class="service-arrow">↗</span>
         </li>
 
         <li>
-          <h3>Produção completa</h3>
-          <p>Arranjo, gravação, edição de voz e acompanhamento do projeto até o fim.</p>
+          <span class="service-number">02</span>
+          <div>
+            <h3>Produção completa</h3>
+            <p>Arranjo, gravação, edição de voz e acompanhamento do projeto até o fim.</p>
+          </div>
+          <span class="service-arrow">↗</span>
         </li>
 
         <li>
-          <h3>Mix e master</h3>
-          <p>Equilíbrio, clareza e volume competitivo para streaming e redes sociais.</p>
+          <span class="service-number">03</span>
+          <div>
+            <h3>Mix e master</h3>
+            <p>Equilíbrio, clareza e volume competitivo para streaming e redes sociais.</p>
+          </div>
+          <span class="service-arrow">↗</span>
         </li>
 
         <li>
-          <h3>Licenciamento de beats</h3>
-          <p>Escolha um beat do catálogo e fechamos a licença que combina com o seu lançamento.</p>
+          <span class="service-number">04</span>
+          <div>
+            <h3>Licenciamento de beats</h3>
+            <p>Escolha um beat do catálogo e fechamos a licença que combina com o seu lançamento.</p>
+          </div>
+          <span class="service-arrow">↗</span>
         </li>
       </ul>
     </section>
 
+    <section class="section studio-section reveal" id="studio">
+      <div class="studio-photo">
+        <img
+          src="assets/fotos/studio-principal.jpg"
+          alt="Ambiente de produção musical"
+          loading="lazy"
+          onerror="this.parentElement.classList.add('no-photo');this.remove()"
+        >
+      </div>
+
+      <div class="studio-content">
+        <span class="eyebrow">SEU PRÓXIMO PROJETO</span>
+        <h2>Seu som merece um espaço para acontecer<span>.</span></h2>
+        <p>
+          Entre em contato para consultar possibilidades de gravação, produção musical e sessões em estúdio. Vamos conversar sobre seu projeto e encontrar a melhor forma de tirar sua ideia do papel.
+        </p>
+        <a class="btn btn-red" href="#" data-contact="whatsapp" target="_blank" rel="noopener">
+          Consultar agendamento
+        </a>
+      </div>
+    </section>
+
     <section class="section contact reveal" id="contato" aria-labelledby="ct-t">
-      <div>
-        <h2 id="ct-t">Vamos fazer o seu som?</h2>
+      <div class="contact-copy">
+        <span class="eyebrow">VAMOS CONSTRUIR ALGO</span>
+        <h2 id="ct-t">Vamos fazer o seu som<span>?</span></h2>
 
         <p class="muted">
           Conte o que você precisa. A mensagem abre no meu WhatsApp, pronta para enviar.
         </p>
 
         <ul class="social">
-          <li><a href="#" data-contact="whatsapp" target="_blank" rel="noopener">WhatsApp</a></li>
-          <li><a href="#" data-contact="instagram" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="#" data-contact="youtube" target="_blank" rel="noopener">YouTube</a></li>
-          <li><a href="#" data-contact="email">E-mail</a></li>
+          <li><a href="#" data-contact="whatsapp" target="_blank" rel="noopener">WhatsApp ↗</a></li>
+          <li><a href="#" data-contact="instagram" target="_blank" rel="noopener">Instagram ↗</a></li>
+          <li><a href="#" data-contact="youtube" target="_blank" rel="noopener">YouTube ↗</a></li>
+          <li><a href="#" data-contact="email">E-mail ↗</a></li>
         </ul>
       </div>
 
       <form id="form" novalidate>
         <label>
           Seu nome
-          <input name="nome" autocomplete="name" required>
+          <input name="nome" autocomplete="name" placeholder="Como podemos te chamar?" required>
         </label>
 
         <label>
@@ -142,32 +208,33 @@
             <option>Produção completa</option>
             <option>Mix e master</option>
             <option>Licença de beat</option>
+            <option>Gravação em estúdio</option>
           </select>
         </label>
 
         <label>
           Mensagem
-          <textarea name="msg" rows="4" required></textarea>
+          <textarea name="msg" rows="4" placeholder="Conte um pouco sobre seu projeto..." required></textarea>
         </label>
 
         <p class="form-msg" id="form-msg" role="status"></p>
 
         <button class="btn btn-red" type="submit">
-          Enviar pelo WhatsApp
+          Enviar pelo WhatsApp ↗
         </button>
       </form>
     </section>
   </main>
 
   <footer class="site-footer">
+    <a class="footer-brand" href="#inicio">ismanobeat.</a>
     <p>© <span id="year">2026</span> ismanobeat. Todos os direitos reservados.</p>
+    <a href="#inicio">Voltar ao topo ↑</a>
   </footer>
 
-  <!-- PLAYER DE ÁUDIO -->
   <div class="player" id="player" hidden>
     <div class="player-info">
       <div class="cover" id="p-cover"></div>
-
       <div class="player-text">
         <strong id="p-title">—</strong>
         <span id="p-sub" aria-live="polite"></span>
@@ -180,7 +247,6 @@
       <button type="button" class="ctl" id="p-next" aria-label="Próximo beat"></button>
     </div>
 
-    <!-- VISUALIZADOR DE FREQUÊNCIAS -->
     <div class="player-visualizer">
       <canvas id="audio-visualizer" aria-label="Visualização das frequências do áudio"></canvas>
     </div>
