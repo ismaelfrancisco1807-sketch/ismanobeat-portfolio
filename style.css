@@ -922,3 +922,152 @@ form .btn {
     scroll-behavior: auto;
   }
 }
+
+/* =========================================
+   ANIMAÇÕES EXTRAS — ISMANOBEAT
+   ========================================= */
+
+/* Disco girando continuamente */
+.disc {
+  animation: spin 35s linear infinite;
+  translate: var(--disc-x, 0px) var(--disc-y, 0px);
+  transition: translate .25s ease-out;
+}
+
+/* Disco acelera quando a música toca */
+body.is-playing .disc {
+  animation-duration: 7s;
+}
+
+/* Brilho vermelho pulsando no fundo */
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  top: 20%;
+  left: 15%;
+  border-radius: 50%;
+  background: rgba(140, 28, 32, .12);
+  filter: blur(100px);
+  pointer-events: none;
+  animation: redGlow 6s ease-in-out infinite alternate;
+}
+
+@keyframes redGlow {
+  from {
+    opacity: .35;
+    transform: scale(.85);
+  }
+  to {
+    opacity: .9;
+    transform: scale(1.2);
+  }
+}
+
+/* Texto decorativo com movimento */
+.hero::after {
+  animation: textFloat 12s ease-in-out infinite alternate;
+}
+
+@keyframes textFloat {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(35px);
+  }
+}
+
+/* Botões com efeito de brilho */
+.btn {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform .3s ease,
+    background .3s ease,
+    box-shadow .3s ease;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.16),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left .6s ease;
+}
+
+.btn:hover::after {
+  left: 150%;
+}
+
+.btn-red:hover {
+  box-shadow: 0 0 25px rgba(193, 43, 50, .3);
+}
+
+/* Capas com movimento suave */
+.track .cover {
+  transition: transform .4s ease, box-shadow .4s ease;
+}
+
+.track:hover .cover {
+  transform: scale(1.07) rotate(-2deg);
+  box-shadow: 0 10px 30px rgba(140, 28, 32, .2);
+}
+
+/* Movimento dos serviços */
+.services li {
+  transition:
+    padding .35s ease,
+    background .35s ease,
+    border-color .35s ease;
+}
+
+/* Entrada mais suave das seções */
+.reveal {
+  transition:
+    opacity .9s ease,
+    transform .9s cubic-bezier(.2,.7,.2,1);
+}
+
+/* Player com entrada suave */
+.player:not([hidden]) {
+  animation: playerEnter .45s ease both;
+}
+
+@keyframes playerEnter {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respeita quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  .disc,
+  .hero::before,
+  .hero::after {
+    animation: none !important;
+  }
+
+  .disc {
+    translate: none;
+  }
+
+  .btn::after {
+    display: none;
+  }
+}
