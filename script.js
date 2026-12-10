@@ -16,7 +16,7 @@ const BEATS = [
     genre: "Trap",
     bpm: 156,
     key: "Dó menor",
-    cover: "assets/capa-beat-01.jpg",
+    cover: "assets/capas/capa-arrume-se.jpg",
     audio: "assets/audio/ismanobeat-assets/audio/arrumese.mp3"
   },
   {
@@ -25,7 +25,7 @@ const BEATS = [
     genre: "Trap",
     bpm: 138,
     key: "Sol menor",
-    cover: "assets/capa-beat-02.jpg",
+    cover: "assets/capas/capa-caua.jpg",
     audio: "assets/audio/ismanobeat-assets/audio/beat-caua-e-gu-138-bpm-g-minor.mp3"
   },
   {
@@ -34,7 +34,7 @@ const BEATS = [
     genre: "Trap",
     bpm: 123,
     key: "Ré menor",
-    cover: "assets/capa-beat-03.jpg",
+    cover: "assets/capas/capa-boaventura.jpg",
     audio: "assets/audio/ismanobeat-assets/audio/boaventura-beat-complto-2.mp3"
   },
   {
@@ -43,7 +43,7 @@ const BEATS = [
     genre: "Trap",
     bpm: 99,
     key: "Sol maior",
-    cover: "assets/capa-beat-04.jpg",
+    cover: "assets/capas/capa-creed.jpg",
     audio: "assets/audio/ismanobeat-assets/audio/creed.mp3"
   },
   {
@@ -52,7 +52,7 @@ const BEATS = [
     genre: "Trap",
     bpm: 152,
     key: "Fá menor",
-    cover: "assets/capa-beat-05.jpg",
+    cover: "assets/capas/capa-ego.jpg",
     audio: "assets/audio/ismanobeat-assets/audio/ego-2.mp3"
   },
   {
@@ -61,7 +61,7 @@ const BEATS = [
     genre: "Trap",
     bpm: 131,
     key: "Dó sustenido menor",
-    cover: "assets/capa-beat-06.jpg",
+    cover: "assets/capas/capa-sozinho.jpg",
     audio: "assets/audio/ismanobeat-assets/audio/funk-131-deixando-sozinho.mp3"
   },
   {
@@ -70,7 +70,7 @@ const BEATS = [
     genre: "Trap",
     bpm: "",
     key: "",
-    cover: "assets/capa-beat-07.jpg",
+    cover: "assets/capas/capa-funk.jpg",
     audio: "assets/audio/ismanobeat-assets/audio/g-a-funk.mp3"
   },
   {
@@ -79,7 +79,7 @@ const BEATS = [
     genre: "Trap",
     bpm: "",
     key: "",
-    cover: "assets/capa-beat-08.jpg",
+    cover: "assets/capas/capa-ga.jpg",
     audio: "assets/audio/ismanobeat-assets/audio/funkk-we.mp3"
   },
   {
@@ -88,7 +88,7 @@ const BEATS = [
     genre: "Trap",
     bpm: 144,
     key: "Dó sustenido maior",
-    cover: "assets/capa-beat-09.jpg",
+    cover: "assets/capas/capa-nemzzz.jpg",
     audio: "assets/audio/ismanobeat-assets/audio/nemzzz.mp3"
   },
   {
@@ -97,7 +97,7 @@ const BEATS = [
     genre: "Trap",
     bpm: "",
     key: "",
-    cover: "assets/capa-beat-10.jpg",
+    cover: "assets/capas/capa-okley.jpg",
     audio: "assets/audio/ismanobeat-assets/audio/okley-2.mp3"
   }
 ];
