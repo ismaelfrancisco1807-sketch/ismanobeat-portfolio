@@ -1,7 +1,7 @@
 
 /* =========================================
-   ISMANOBEAT — CONFIGURAÇÃO
-   ========================================= */
+   ISMANOBEAT — CONFIGURAÇÕES
+========================================= */
 
 const CONFIG = {
   whatsapp: "5511976755080",
@@ -10,23 +10,27 @@ const CONFIG = {
   email: "ismaefreire72@gmail.com"
 };
 
+/* =========================================
+   BEATS
+========================================= */
+
 const BEATS = [
   {
     id: 1,
     title: "ARRUME-SE",
-    genre: "Hard Type Beat",
+    genre: "Trap",
     bpm: 156,
     key: "Dó menor",
-    cover: "assets/capas/capa-arrume-se.jpg",
+    cover: "assets/capa-beat-01.jpg",
     audio: "assets/audio/ismanobeat-assets/audio/arrumese.mp3"
   },
   {
     id: 2,
     title: "CAUÃ",
-    genre: "Hoodtrap Type",
+    genre: "Trap",
     bpm: 138,
     key: "Sol menor",
-    cover: "assets/capas/capa-caua.jpg",
+    cover: "assets/capa-beat-02.jpg",
     audio: "assets/audio/ismanobeat-assets/audio/beat-caua-e-gu-138-bpm-g-minor.mp3"
   },
   {
@@ -35,413 +39,313 @@ const BEATS = [
     genre: "Trap",
     bpm: 123,
     key: "Ré menor",
-    cover: "assets/capas/capa-boaventura.jpg",
+    cover: "assets/capa-beat-03.jpg",
     audio: "assets/audio/ismanobeat-assets/audio/boaventura-beat-complto-2.mp3"
   },
   {
     id: 4,
     title: "CREED",
-    genre: "Hoodtrap",
+    genre: "Trap",
     bpm: 99,
     key: "Sol maior",
-    cover: "assets/capas/capa-creed.jpg",
+    cover: "assets/capa-beat-04.jpg",
     audio: "assets/audio/ismanobeat-assets/audio/creed.mp3"
   },
   {
     id: 5,
     title: "EGO",
-    genre: "Hoodtrap r&b",
+    genre: "Trap",
     bpm: 152,
     key: "Fá menor",
-    cover: "assets/capas/capa-ego.jpg",
+    cover: "assets/capa-beat-05.jpg",
     audio: "assets/audio/ismanobeat-assets/audio/ego-2.mp3"
   },
   {
     id: 6,
     title: "SOZINHO",
-    genre: "Funk",
+    genre: "Trap",
     bpm: 131,
     key: "Dó sustenido menor",
-    cover: "assets/capas/capa-sozinho.jpg",
+    cover: "assets/capa-beat-06.jpg",
     audio: "assets/audio/ismanobeat-assets/audio/funk-131-deixando-sozinho.mp3"
   },
   {
     id: 7,
     title: "FUNK",
-    genre: "Funk",
+    genre: "Trap",
     bpm: "",
     key: "",
-    cover: "assets/capas/capa-funk.jpg",
+    cover: "assets/capa-beat-07.jpg",
     audio: "assets/audio/ismanobeat-assets/audio/g-a-funk.mp3"
   },
   {
     id: 8,
     title: "G.A",
-    genre: "Type beat",
+    genre: "Trap",
     bpm: "",
     key: "",
-    cover: "assets/capas/capa-ga.jpg",
+    cover: "assets/capa-beat-08.jpg",
     audio: "assets/audio/ismanobeat-assets/audio/funkk-we.mp3"
   },
   {
     id: 9,
     title: "NEMZZZ",
-    genre: "Hoodtrap r&b",
+    genre: "Trap",
     bpm: 144,
     key: "Dó sustenido maior",
-    cover: "assets/capas/capa-nemzzz.jpg",
+    cover: "assets/capa-beat-09.jpg",
     audio: "assets/audio/ismanobeat-assets/audio/nemzzz.mp3"
   },
   {
     id: 10,
     title: "OKLEY",
-    genre: "Type Beat",
+    genre: "Trap",
     bpm: "",
     key: "",
-    cover: "assets/capas/capa-okley.jpg",
+    cover: "assets/capa-beat-10.jpg",
     audio: "assets/audio/ismanobeat-assets/audio/okley-2.mp3"
   }
 ];
 
 /* =========================================
-   FUNÇÕES BÁSICAS
-   ========================================= */
+   ELEMENTOS
+========================================= */
 
-const $ = (selector, element = document) =>
-  element.querySelector(selector);
+const $ = (selector) => document.querySelector(selector);
 
-const I = {
-  play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
-  pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
-  prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>',
-  next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>'
-};
+const trackList = $("#track-list");
+const player = $("#player");
+const playerTitle = $("#player-title");
+const playerGenre = $("#player-genre");
+const playerCover = $("#player-cover");
+const playButton = $("#play-button");
+const previousButton = $("#previous-button");
+const nextButton = $("#next-button");
+const playerRange = $("#player-range");
+const currentTime = $("#current-time");
+const durationDisplay = $("#duration");
 
 const audio = new Audio();
-audio.preload = "none";
+audio.preload = "metadata";
 
-let cur = -1;
-
-const wa = (msg) =>
-  `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
-
-const fmt = (seconds) =>
-  Number.isFinite(seconds)
-    ? `${Math.floor(seconds / 60)}:${String(
-        Math.floor(seconds % 60)
-      ).padStart(2, "0")}`
-    : "0:00";
-
-/* =========================================
-   LISTA DE BEATS
-   ========================================= */
-
-const list = $("#tracks");
-
-if (list) {
-  list.innerHTML = BEATS.map((beat, index) => `
-    <li class="track" data-i="${index}">
-      <button
-        class="pbtn"
-        type="button"
-        aria-label="Tocar ${beat.title}"
-      >
-        ${I.play}
-      </button>
-
-      <div
-        class="cover"
-        style="background-image:url('${beat.cover}')"
-        role="img"
-        aria-label="Capa de ${beat.title}"
-      ></div>
-
-      <div class="track-description">
-        <div class="track-title">${beat.title}</div>
-        <div class="track-sub">${beat.genre}</div>
-      </div>
-
-      <div class="track-meta">
-        <span>${beat.bpm ? `${beat.bpm} BPM` : ""}</span>
-        <span>${beat.key || ""}</span>
-      </div>
-
-      <a
-        class="btn btn-line buy"
-        target="_blank"
-        rel="noopener"
-        href="${wa(`Olá! Quero licenciar o beat "${beat.title}".`)}"
-      >
-        Licenciar
-      </a>
-    </li>
-  `).join("");
-
-  list.addEventListener("click", (event) => {
-    const button = event.target.closest(".pbtn");
-
-    if (button) {
-      const row = button.closest(".track");
-      toggle(Number(row.dataset.i));
-    }
-  });
-}
-
-/* =========================================
-   ELEMENTOS DO PLAYER
-   ========================================= */
-
-const el = {
-  bar: $("#player"),
-  title: $("#p-title"),
-  sub: $("#p-sub"),
-  cover: $("#p-cover"),
-  toggle: $("#p-toggle"),
-  prev: $("#p-prev"),
-  next: $("#p-next"),
-  range: $("#p-range"),
-  cur: $("#p-current"),
-  dur: $("#p-duration")
-};
-
-if (
-  el.bar &&
-  el.title &&
-  el.sub &&
-  el.cover &&
-  el.toggle &&
-  el.prev &&
-  el.next &&
-  el.range &&
-  el.cur &&
-  el.dur
-) {
-  el.prev.innerHTML = I.prev;
-  el.next.innerHTML = I.next;
-  el.toggle.innerHTML = I.play;
-}
-
-/* =========================================
-   CARREGAR E REPRODUZIR
-   ========================================= */
-
-function load(index) {
-  if (index < 0 || index >= BEATS.length) return;
-
-  cur = index;
-
-  const beat = BEATS[index];
-
-  audio.pause();
-  audio.src = beat.audio;
-  audio.load();
-
-  if (el.bar) {
-    el.bar.hidden = false;
-  }
-
-  document.body.classList.add("has-player");
-
-  if (el.title) {
-    el.title.textContent = beat.title;
-  }
-
-  if (el.sub) {
-    el.sub.textContent =
-      `${beat.genre}${beat.bpm ? ` · ${beat.bpm} BPM` : ""}`;
-  }
-
-  if (el.cover) {
-    el.cover.style.backgroundImage = `url('${beat.cover}')`;
-  }
-
-  if (el.range) el.range.value = 0;
-  if (el.cur) el.cur.textContent = "0:00";
-  if (el.dur) el.dur.textContent = "0:00";
-
-  sync();
-}
-
-async function play() {
-  try {
-    setupVisualizer();
-
-    if (audioContext && audioContext.state === "suspended") {
-      await audioContext.resume();
-    }
-
-    await audio.play();
-
-  } catch (error) {
-    console.error("Erro ao reproduzir o áudio:", error);
-
-    if (el.sub) {
-      el.sub.textContent =
-        "Não foi possível reproduzir. Verifique o arquivo de áudio.";
-    }
-  }
-}
-
-function toggle(index) {
-  if (index !== cur) {
-    load(index);
-  }
-
-  if (audio.paused) {
-    play();
-  } else {
-    audio.pause();
-  }
-}
-
-function step(direction) {
-  if (!BEATS.length) return;
-
-  const nextIndex =
-    cur < 0
-      ? 0
-      : (cur + direction + BEATS.length) % BEATS.length;
-
-  load(nextIndex);
-  play();
-}
-
-/* =========================================
-   SINCRONIZAÇÃO DO PLAYER
-   ========================================= */
-
-function sync() {
-  const playing = !audio.paused;
-
-  document.body.classList.toggle("is-playing", playing);
-
-  if (el.toggle) {
-    el.toggle.innerHTML = playing ? I.pause : I.play;
-    el.toggle.setAttribute(
-      "aria-label",
-      playing ? "Pausar" : "Tocar"
-    );
-  }
-
-  document.querySelectorAll(".track").forEach((row, index) => {
-    const active = index === cur;
-    const isPlaying = active && playing;
-
-    row.classList.toggle("active", active);
-
-    const button = $(".pbtn", row);
-
-    if (button) {
-      button.innerHTML = isPlaying ? I.pause : I.play;
-
-      button.setAttribute(
-        "aria-label",
-        `${isPlaying ? "Pausar" : "Tocar"} ${BEATS[index].title}`
-      );
-    }
-
-    if (!active) {
-      row.style.removeProperty("--p");
-    }
-  });
-}
-
-["play", "pause", "ended"].forEach((eventName) => {
-  audio.addEventListener(eventName, sync);
-});
-
-audio.addEventListener("ended", () => {
-  step(1);
-});
-
-audio.addEventListener("loadedmetadata", () => {
-  if (el.dur) {
-    el.dur.textContent = fmt(audio.duration);
-  }
-});
-
-audio.addEventListener("error", () => {
-  if (cur >= 0 && el.sub) {
-    el.sub.textContent =
-      "Prévia indisponível. Verifique o arquivo de áudio.";
-  }
-});
-
-audio.addEventListener("timeupdate", () => {
-  const progress = audio.duration
-    ? audio.currentTime / audio.duration
-    : 0;
-
-  if (el.range) {
-    el.range.value = progress * 1000;
-  }
-
-  if (el.cur) {
-    el.cur.textContent = fmt(audio.currentTime);
-  }
-
-  const row = $(`.track[data-i="${cur}"]`);
-
-  if (row) {
-    row.style.setProperty("--p", progress);
-  }
-});
-
-/* =========================================
-   CONTROLES DO PLAYER
-   ========================================= */
-
-if (el.range) {
-  el.range.addEventListener("input", () => {
-    if (audio.duration) {
-      audio.currentTime =
-        (Number(el.range.value) / 1000) * audio.duration;
-    }
-  });
-}
-
-if (el.toggle) {
-  el.toggle.addEventListener("click", () => {
-    toggle(cur < 0 ? 0 : cur);
-  });
-}
-
-if (el.prev) {
-  el.prev.addEventListener("click", () => step(-1));
-}
-
-if (el.next) {
-  el.next.addEventListener("click", () => step(1));
-}
-
-document.addEventListener("keydown", (event) => {
-  const target = event.target;
-
-  if (
-    event.code === "Space" &&
-    !target.closest("input, textarea, select, button, a") &&
-    BEATS.length
-  ) {
-    event.preventDefault();
-    toggle(cur < 0 ? 0 : cur);
-  }
-});
-
-/* =========================================
-   EQUALIZADOR EM TEMPO REAL
-   ========================================= */
-
-const canvas = $("#audio-visualizer");
-const ctx = canvas ? canvas.getContext("2d") : null;
+let currentIndex = -1;
+let animationFrame = null;
 
 let audioContext = null;
 let analyser = null;
-let source = null;
+let audioSource = null;
 let frequencyData = null;
-let animationFrame = null;
 
-function setupVisualizer() {
-  if (audioContext || !canvas || !ctx) return;
+/* =========================================
+   CONTATOS
+========================================= */
+
+$("#contact-whatsapp").href =
+  `https://wa.me/${CONFIG.whatsapp}`;
+
+$("#contact-instagram").href = CONFIG.instagram;
+
+$("#contact-email").href =
+  `mailto:${CONFIG.email}`;
+
+$("#year").textContent = new Date().getFullYear();
+
+/* =========================================
+   LISTA DE BEATS
+========================================= */
+
+function createTrackList() {
+  trackList.innerHTML = BEATS.map((beat, index) => {
+    const bpmText = beat.bpm ? `${beat.bpm} BPM` : "";
+    const keyText = beat.key || "";
+
+    return `
+      <article class="track" data-index="${index}">
+
+        <span class="track-number">
+          ${String(index + 1).padStart(2, "0")}
+        </span>
+
+        <img
+          class="track-cover"
+          src="${beat.cover}"
+          alt="Capa do beat ${beat.title}"
+          onerror="this.style.visibility='hidden'"
+        >
+
+        <div class="track-main">
+          <div class="track-title">${beat.title}</div>
+
+          <div class="track-meta">
+            <span>${beat.genre}</span>
+            ${bpmText ? `<span>${bpmText}</span>` : ""}
+            ${keyText ? `<span>${keyText}</span>` : ""}
+          </div>
+        </div>
+
+        <canvas
+          class="track-wave"
+          data-wave="${index}"
+          aria-label="Visualização do áudio ${beat.title}"
+        ></canvas>
+
+        <div class="track-actions">
+          <button
+            class="track-play"
+            data-play="${index}"
+            aria-label="Reproduzir ${beat.title}"
+          >▶</button>
+
+          <a
+            class="track-license"
+            href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(`Olá! Tenho interesse no beat ${beat.title}.`)}"
+            target="_blank"
+            rel="noopener"
+          >LICENCIAR ↗</a>
+        </div>
+
+      </article>
+    `;
+  }).join("");
+
+  $("#beat-count").textContent = `${BEATS.length} FAIXAS`;
+
+  document.querySelectorAll("[data-play]").forEach(button => {
+    button.addEventListener("click", () => {
+      const index = Number(button.dataset.play);
+
+      if (currentIndex === index && !audio.paused) {
+        audio.pause();
+      } else {
+        playTrack(index);
+      }
+    });
+  });
+
+  drawAllWaves();
+}
+
+/* =========================================
+   VISUALIZAÇÃO DAS ONDAS
+========================================= */
+
+function getWaveCanvas(index) {
+  return document.querySelector(`[data-wave="${index}"]`);
+}
+
+function drawWave(index) {
+  const canvas = getWaveCanvas(index);
+
+  if (!canvas) return;
+
+  const rect = canvas.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  canvas.width = Math.floor(rect.width * dpr);
+  canvas.height = Math.floor(rect.height * dpr);
+
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const width = rect.width;
+  const height = rect.height;
+
+  ctx.clearRect(0, 0, width, height);
+
+  const barCount = Math.max(25, Math.floor(width / 4));
+  const gap = 2;
+  const barWidth = Math.max(1, (width - barCount * gap) / barCount);
+
+  const isCurrent = currentIndex === index;
+  const isPlaying = isCurrent && !audio.paused;
+
+  const progress = isCurrent && audio.duration
+    ? audio.currentTime / audio.duration
+    : 0;
+
+  for (let i = 0; i < barCount; i++) {
+    const seed = Math.sin(i * 12.9898 + index * 78.233) * 43758.5453;
+    const random = seed - Math.floor(seed);
+
+    let amplitude = 0.18 + random * 0.72;
+
+    if (isPlaying && analyser && frequencyData) {
+      const frequencyIndex = Math.floor(
+        (i / barCount) * frequencyData.length
+      );
+
+      const liveValue = frequencyData[frequencyIndex] / 255;
+
+      amplitude = Math.max(
+        0.12,
+        Math.min(1, liveValue * 1.5 + random * 0.12)
+      );
+    }
+
+    const barHeight = Math.max(3, amplitude * (height - 5));
+    const x = i * (barWidth + gap);
+    const y = (height - barHeight) / 2;
+
+    const played = i / barCount <= progress;
+
+    ctx.fillStyle = played || (!isCurrent && false)
+      ? "#f04b52"
+      : "#493333";
+
+    if (isCurrent && isPlaying && played) {
+      ctx.fillStyle = "#ff646a";
+    }
+
+    ctx.beginPath();
+    ctx.roundRect(x, y, barWidth, barHeight, 2);
+    ctx.fill();
+  }
+
+  // Linha vertical que indica a posição da música.
+  if (isCurrent) {
+    const position = progress * width;
+
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(position, 0, 1.5, height);
+  }
+}
+
+function drawAllWaves() {
+  BEATS.forEach((_, index) => drawWave(index));
+}
+
+function animateWaves() {
+  if (analyser && frequencyData && !audio.paused) {
+    analyser.getByteFrequencyData(frequencyData);
+  }
+
+  if (currentIndex >= 0) {
+    drawWave(currentIndex);
+  }
+
+  if (!audio.paused) {
+    animationFrame = requestAnimationFrame(animateWaves);
+  }
+}
+
+function startWaveAnimation() {
+  cancelAnimationFrame(animationFrame);
+  animateWaves();
+}
+
+function stopWaveAnimation() {
+  cancelAnimationFrame(animationFrame);
+  drawAllWaves();
+}
+
+/* =========================================
+   ANALISADOR DE ÁUDIO
+========================================= */
+
+function setupAudioAnalyzer() {
+  if (audioContext) return;
 
   const AudioContextClass =
     window.AudioContext || window.webkitAudioContext;
@@ -455,251 +359,196 @@ function setupVisualizer() {
     analyser.fftSize = 256;
     analyser.smoothingTimeConstant = 0.82;
 
-    frequencyData = new Uint8Array(
-      analyser.frequencyBinCount
-    );
+    frequencyData = new Uint8Array(analyser.frequencyBinCount);
 
-    source = audioContext.createMediaElementSource(audio);
+    audioSource = audioContext.createMediaElementSource(audio);
 
-    source.connect(analyser);
+    audioSource.connect(analyser);
     analyser.connect(audioContext.destination);
 
   } catch (error) {
-    console.warn(
-      "Não foi possível iniciar o equalizador:",
-      error
-    );
+    console.warn("Não foi possível iniciar o analisador de áudio:", error);
   }
 }
 
-function resizeVisualizer() {
-  if (!canvas || !ctx) return;
+/* =========================================
+   REPRODUÇÃO
+========================================= */
 
-  const rect = canvas.getBoundingClientRect();
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+async function playTrack(index) {
+  const beat = BEATS[index];
 
-  canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-  canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+  if (!beat) return;
 
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-}
-
-function drawVisualizer() {
-  if (!canvas || !ctx) return;
-
-  const width = canvas.clientWidth;
-  const height = canvas.clientHeight;
-
-  if (!width || !height) return;
-
-  ctx.clearRect(0, 0, width, height);
-
-  if (analyser && !audio.paused && frequencyData) {
-    analyser.getByteFrequencyData(frequencyData);
-  }
-
-  const barCount = Math.max(24, Math.floor(width / 7));
-  const gap = 3;
-  const barWidth = Math.max(
-    1,
-    (width - gap * (barCount - 1)) / barCount
-  );
-
-  for (let index = 0; index < barCount; index++) {
-    let value = 0;
-
-    if (analyser && !audio.paused && frequencyData) {
-      const dataIndex = Math.floor(
-        (index / barCount) * frequencyData.length
-      );
-
-      value = frequencyData[dataIndex] / 255;
+  if (currentIndex === index) {
+    if (audio.paused) {
+      await resumeAndPlay();
+    } else {
+      audio.pause();
     }
+    return;
+  }
 
-    const barHeight = Math.max(3, value * height * 0.92);
-    const x = index * (barWidth + gap);
-    const y = (height - barHeight) / 2;
+  currentIndex = index;
 
-    const gradient = ctx.createLinearGradient(
-      0,
-      y,
-      0,
-      y + barHeight
+  audio.pause();
+  audio.src = beat.audio;
+  audio.load();
+
+  player.hidden = false;
+
+  playerTitle.textContent = beat.title;
+  playerGenre.textContent = `${beat.genre}${beat.bpm ? " • " + beat.bpm + " BPM" : ""}`;
+  playerCover.textContent = "IB";
+
+  const image = new Image();
+  image.onload = () => {
+    playerCover.style.backgroundImage = `url("${beat.cover}")`;
+    playerCover.style.backgroundSize = "cover";
+    playerCover.textContent = "";
+  };
+  image.onerror = () => {
+    playerCover.style.backgroundImage = "none";
+    playerCover.textContent = "IB";
+  };
+  image.src = beat.cover;
+
+  updateTrackButtons();
+  drawAllWaves();
+
+  await resumeAndPlay();
+}
+
+async function resumeAndPlay() {
+  setupAudioAnalyzer();
+
+  if (audioContext && audioContext.state === "suspended") {
+    await audioContext.resume();
+  }
+
+  try {
+    await audio.play();
+  } catch (error) {
+    console.error("Erro ao reproduzir o áudio:", error);
+    alert("Não foi possível reproduzir essa faixa. Verifique o arquivo de áudio.");
+  }
+}
+
+function updateTrackButtons() {
+  document.querySelectorAll(".track").forEach((track, index) => {
+    const button = track.querySelector(".track-play");
+
+    const isCurrent = index === currentIndex;
+    const isPlaying = isCurrent && !audio.paused;
+
+    track.classList.toggle("playing", isCurrent);
+    button.textContent = isPlaying ? "Ⅱ" : "▶";
+    button.setAttribute(
+      "aria-label",
+      isPlaying ? "Pausar faixa" : "Reproduzir faixa"
     );
+  });
 
-    gradient.addColorStop(0, "#e34a50");
-    gradient.addColorStop(0.55, "#c12b32");
-    gradient.addColorStop(1, "#651216");
-
-    ctx.fillStyle = gradient;
-    ctx.fillRect(x, y, barWidth, barHeight);
-  }
-
-  if (!audio.paused) {
-    animationFrame = requestAnimationFrame(drawVisualizer);
-  }
+  playButton.textContent = audio.paused ? "▶" : "Ⅱ";
 }
 
-function startVisualizer() {
-  if (!canvas) return;
+/* =========================================
+   CONTROLES DO PLAYER
+========================================= */
 
-  cancelAnimationFrame(animationFrame);
-  resizeVisualizer();
-  drawVisualizer();
-}
-
-function stopVisualizer() {
-  cancelAnimationFrame(animationFrame);
-
-  if (canvas && ctx) {
-    resizeVisualizer();
-    drawVisualizer();
+playButton.addEventListener("click", async () => {
+  if (currentIndex < 0) {
+    await playTrack(0);
+    return;
   }
-}
-
-audio.addEventListener("play", startVisualizer);
-audio.addEventListener("pause", stopVisualizer);
-audio.addEventListener("ended", stopVisualizer);
-
-window.addEventListener("resize", () => {
-  resizeVisualizer();
 
   if (audio.paused) {
-    drawVisualizer();
+    await resumeAndPlay();
+  } else {
+    audio.pause();
   }
 });
 
-/* =========================================
-   CONTATO E WHATSAPP
-   ========================================= */
+previousButton.addEventListener("click", () => {
+  if (currentIndex < 0) return;
 
-document.querySelectorAll("[data-contact]").forEach((link) => {
-  const type = link.dataset.contact;
-
-  link.href =
-    type === "whatsapp"
-      ? wa("Olá! Vim pelo site do ISMANOBEAT.")
-      : type === "email"
-        ? `mailto:${CONFIG.email}`
-        : CONFIG[type] || "#";
+  const previous = (currentIndex - 1 + BEATS.length) % BEATS.length;
+  playTrack(previous);
 });
 
-const form = $("#form");
+nextButton.addEventListener("click", () => {
+  if (currentIndex < 0) return;
 
-if (form) {
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    const name = form.elements.namedItem("nome");
-    const service = form.elements.namedItem("servico");
-    const message = form.elements.namedItem("msg");
-    const feedback = $("#form-msg");
-
-    const nome = name.value.trim();
-    const mensagem = message.value.trim();
-
-    if (!nome || !mensagem) {
-      if (feedback) {
-        feedback.textContent =
-          "Preencha seu nome e a mensagem.";
-      }
-      return;
-    }
-
-    if (feedback) {
-      feedback.textContent = "Abrindo o WhatsApp...";
-    }
-
-    const text =
-      `Olá! Sou ${nome}. Serviço: ${service.value}.\n${mensagem}`;
-
-    window.open(
-      wa(text),
-      "_blank",
-      "noopener,noreferrer"
-    );
-  });
-}
+  const next = (currentIndex + 1) % BEATS.length;
+  playTrack(next);
+});
 
 /* =========================================
-   CABEÇALHO AO ROLAR A PÁGINA
-   ========================================= */
+   EVENTOS DO ÁUDIO
+========================================= */
 
-const header = $("#header");
+audio.addEventListener("play", () => {
+  updateTrackButtons();
+  startWaveAnimation();
+});
 
-function onScroll() {
-  if (header) {
-    header.classList.toggle("solid", window.scrollY > 40);
+audio.addEventListener("pause", () => {
+  updateTrackButtons();
+  stopWaveAnimation();
+});
+
+audio.addEventListener("ended", () => {
+  const next = (currentIndex + 1) % BEATS.length;
+  playTrack(next);
+});
+
+audio.addEventListener("loadedmetadata", () => {
+  durationDisplay.textContent = formatTime(audio.duration);
+});
+
+audio.addEventListener("timeupdate", () => {
+  if (!audio.duration) return;
+
+  const progress = audio.currentTime / audio.duration;
+
+  playerRange.value = progress * 1000;
+  currentTime.textContent = formatTime(audio.currentTime);
+
+  if (audio.paused && currentIndex >= 0) {
+    drawWave(currentIndex);
   }
-}
+});
 
-onScroll();
+playerRange.addEventListener("input", () => {
+  if (!audio.duration) return;
 
-window.addEventListener("scroll", onScroll, {
-  passive: true
+  audio.currentTime =
+    (Number(playerRange.value) / 1000) * audio.duration;
 });
 
 /* =========================================
-   ANIMAÇÕES DAS SEÇÕES
-   ========================================= */
+   TEMPO
+========================================= */
 
-if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12 }
-  );
+function formatTime(seconds) {
+  if (!Number.isFinite(seconds)) return "0:00";
 
-  document.querySelectorAll(".reveal").forEach((element) => {
-    observer.observe(element);
-  });
-} else {
-  document.querySelectorAll(".reveal").forEach((element) => {
-    element.classList.add("in");
-  });
+  const minutes = Math.floor(seconds / 60);
+  const remainingSeconds = Math.floor(seconds % 60);
+
+  return `${minutes}:${String(remainingSeconds).padStart(2, "0")}`;
 }
 
 /* =========================================
-   ANO AUTOMÁTICO NO RODAPÉ
-   ========================================= */
+   REDIMENSIONAMENTO
+========================================= */
 
-const year = $("#year");
-
-if (year) {
-  year.textContent = new Date().getFullYear();
-}
+window.addEventListener("resize", () => {
+  drawAllWaves();
+});
 
 /* =========================================
-   MOVIMENTO DO DISCO COM O MOUSE
-   ========================================= */
+   INICIALIZAÇÃO
+========================================= */
 
-const hero = document.querySelector(".hero");
-const disc = document.querySelector(".disc");
-
-if (
-  hero &&
-  disc &&
-  window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
-  !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-) {
-  hero.addEventListener("pointermove", (event) => {
-    const rect = hero.getBoundingClientRect();
-
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-
-    disc.style.setProperty("--disc-x", `${x * -24}px`);
-    disc.style.setProperty("--disc-y", `${y * -24}px`);
-  });
-
-  hero.addEventListener("pointerleave", () => {
-    disc.style.setProperty("--disc-x", "0px");
-    disc.style.setProperty("--disc-y", "0px");
-  });
-}
+createTrackList();
