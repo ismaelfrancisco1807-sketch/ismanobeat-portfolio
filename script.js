@@ -1,3 +1,4 @@
+
 /* =========================================
    ISMANOBEAT — CONFIGURAÇÃO
    ========================================= */
@@ -410,7 +411,7 @@ function drawVisualizer() {
 
   const barCount = Math.max(24, Math.floor(width / 7));
   const gap = 3;
-  const barWidth = Math.max(2, (width - gap * barCount) / barCount);
+  const barWidth = Math.max(1, (width - gap * (barCount - 1)) / barCount);
 
   for (let i = 0; i < barCount; i++) {
     let value = 0;
