@@ -1,9 +1,9 @@
 /* ============ CONFIGURAÇÃO: edite aqui ============ */
 const CONFIG = {
-  whatsapp: "5511999999999",              // DDI + DDD + número, só dígitos
+  whatsapp: "5511976755080",
   instagram: "https://instagram.com/ismanobeat",
   youtube: "https://youtube.com/@ismanobeat",
-  email: "contato@ismanobeat.com"
+  email: "ismaefreire72@gmail.com"
 };
 const BEATS = [
   {
